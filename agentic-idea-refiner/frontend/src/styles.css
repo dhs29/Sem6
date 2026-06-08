@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(circle at 10% -10%, rgba(96,165,250,0.08), transparent 40%),
+      radial-gradient(circle at 110% 110%, rgba(167,139,250,0.08), transparent 40%),
+      #0b0d12;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl bg-panel border border-panelBorder shadow-xl;
+  }
+  .pill {
+    @apply text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full font-medium;
+  }
+  .btn {
+    @apply px-4 py-2 rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-violet-500 hover:bg-violet-400 text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-white/5 hover:bg-white/10 text-slate-200;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.16);
+  }
+  .prose-agent :is(h1,h2,h3,h4) {
+    @apply text-slate-100 font-semibold mt-3 mb-1;
+  }
+  .prose-agent h1 { @apply text-base; }
+  .prose-agent h2 { @apply text-[15px]; }
+  .prose-agent h3 { @apply text-sm; }
+  .prose-agent p  { @apply text-[13.5px] leading-relaxed text-slate-300 my-1.5; }
+  .prose-agent ul { @apply list-disc pl-5 my-1.5 text-[13.5px] text-slate-300; }
+  .prose-agent ol { @apply list-decimal pl-5 my-1.5 text-[13.5px] text-slate-300; }
+  .prose-agent li { @apply my-0.5; }
+  .prose-agent strong { @apply text-slate-100; }
+  .prose-agent code {
+    @apply bg-white/10 rounded px-1 py-0.5 text-[12px] text-slate-200;
+  }
+  .prose-agent hr { @apply border-panelBorder my-3; }
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1); }
+}
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 1px;
+  background: currentColor;
+  border-radius: 999px;
+  animation: dotPulse 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
